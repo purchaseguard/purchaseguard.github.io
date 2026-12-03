@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hours of Work Calculator: what a price really costs you | PurchaseGuard</title>
+<meta name="description" content="Free calculator: turn any price into hours of work. Enter your hourly pay or salary and a price to see how many hours, days or weeks of work it costs.">
+<link rel="canonical" href="https://purchaseguard.github.io/hours-of-work">
+<meta property="og:title" content="How many hours of work is that?">
+<meta property="og:description" content="Turn any price into hours of your life. Free calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://purchaseguard.github.io/hours-of-work">
+<meta property="og:image" content="https://purchaseguard.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://purchaseguard.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2z%27 fill=%27%239fc8ee%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Should I use my pay before or after taxes?", "acceptedAnswer": {"@type": "Answer", "text": "After taxes, if you know it. That's the money you can actually spend, so it gives the most honest answer."}},
+    {"@type": "Question", "name": "How do I turn a salary into an hourly rate?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your yearly salary by 2,080, which is 40 hours a week for 52 weeks. A $50,000 salary is about $24 an hour."}},
+    {"@type": "Question", "name": "Can I see this automatically when I shop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PurchaseGuard is a Chrome extension that shows the hours of work on any checkout page, before you click Place order."}}
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #030507; --ink-2: #0a0e13; --line: #1a222c; --text: #e8eef5; --muted: #8a96a5;
+    --water: #9fc8ee; --water-dim: #3d5f80; --ember: #e8a26a;
+    --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-num: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::after { content: ""; position: fixed; inset: auto 0 0; height: 60vh; z-index: -1; pointer-events: none;
+    background: radial-gradient(70% 90% at 50% 100%, rgba(61,95,128,.22), rgba(3,5,7,0) 70%); }
+  .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; margin: 0; }
+  a { color: var(--water); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; border-radius: 6px; }
+
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 700 18px var(--font-display); color: var(--text); text-decoration: none; }
+  .logo i { width: 26px; height: 26px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: linear-gradient(160deg, #cfe5fa, var(--water-dim)); display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .logo i::before, .logo i::after { content: ""; width: 3.5px; height: 10px; border-radius: 1.5px; background: var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 16px var(--font-body); border-radius: 999px; padding: 14px 24px; transition: transform .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--text); color: var(--ink); }
+  .btn-primary:hover { box-shadow: 0 0 40px 2px rgba(159,200,238,.25); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); padding: 9px 18px; font-size: 15px; background: rgba(10,14,19,.6); }
+
+  header.hero { padding: 48px 0 24px; }
+  .eyebrow { font: 500 13px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ember); }
+  .hero h1 { margin-top: 14px; font-size: clamp(42px, 8vw, 76px); }
+  .hero h1 em { font-style: normal; background: linear-gradient(180deg, #fff 10%, var(--water) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin-top: 22px; font-size: clamp(18px, 2.3vw, 20px); color: var(--muted); max-width: 36em; }
+  .lead b { color: var(--text); font-weight: 500; }
+
+  .toc { margin: 32px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(10,14,19,.7); }
+  .toc ol { margin: 8px 0 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--water); }
+
+  section { padding: 56px 0 8px; scroll-margin-top: 12px; }
+  section h2 { font-size: clamp(30px, 5vw, 44px); }
+  .step { font: 500 13px var(--font-num); color: var(--water); letter-spacing: .06em; display: block; margin-bottom: 10px; }
+  section p { margin: 16px 0 0; }
+  section ul { margin: 14px 0 0; padding-left: 22px; }
+  section li { margin: 8px 0; }
+  .muted { color: var(--muted); }
+
+  .types { margin-top: 22px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: rgba(10,14,19,.75); }
+  .card h3 { font-size: 20px; }
+  .card p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+  .template { margin-top: 20px; padding: 18px 20px; border-left: 3px solid var(--water); background: rgba(10,14,19,.75); border-radius: 0 14px 14px 0; font-size: 19px; }
+  .template code { font: 500 0.95em var(--font-num); color: var(--water); }
+
+  /* calculator */
+  .calc { margin-top: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(10,14,19,.8); }
+  .calc .fields { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .calc label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .money { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--ink); padding: 0 12px; }
+  .money span { color: var(--muted); font: 500 16px var(--font-num); }
+  .money input { width: 100%; border: 0; background: transparent; color: var(--text); font: 500 20px var(--font-num); padding: 12px 8px; outline: none; min-width: 0; }
+  .money:focus-within { border-color: var(--water-dim); }
+  .result { margin-top: 20px; font: 500 clamp(30px, 7vw, 52px)/1.1 var(--font-num); letter-spacing: -0.02em; }
+  .result small { display: block; margin-top: 8px; font: 400 15px var(--font-body); color: var(--muted); letter-spacing: 0; }
+
+  /* tracker */
+  .tracker { margin-top: 22px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .dow { text-align: center; font: 500 12px var(--font-num); color: var(--muted); padding-bottom: 4px; }
+  .day { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; background: rgba(10,14,19,.75); color: var(--text); font: 500 14px var(--font-num); cursor: pointer; display: flex; align-items: flex-start; justify-content: flex-start; padding: 6px; position: relative; transition: background .15s, border-color .15s; }
+  .day:hover { border-color: var(--water-dim); }
+  .day[aria-pressed="true"] { background: linear-gradient(160deg, rgba(159,200,238,.28), rgba(61,95,128,.35)); border-color: var(--water); }
+  .day[aria-pressed="true"]::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 10px; height: 13px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: var(--water); }
+  .day.blank { visibility: hidden; }
+  .track-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; color: var(--muted); font-size: 15px; }
+  .track-meta b { color: var(--text); font: 500 17px var(--font-num); }
+  .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+
+  .callout { margin-top: 22px; padding: 22px; border-radius: 18px; border: 1px solid rgba(232,162,106,.35); background: rgba(232,162,106,.06); }
+  .callout .big { font: 700 clamp(30px, 6vw, 46px)/1 var(--font-display); color: var(--ember); }
+  .callout p { color: var(--text); }
+  .callout .src { font-size: 13px; color: var(--muted); }
+
+  .compare { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 15px; }
+  .compare th, .compare td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare th { color: var(--muted); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  .compare tr.us td { color: var(--text); background: rgba(159,200,238,.06); }
+  .compare td:last-child { font-family: var(--font-num); }
+  .compare td:first-child { font-weight: 500; }
+  @media (max-width: 560px) {
+    .compare thead { display: none; }
+    .compare, .compare tbody, .compare tr, .compare td { display: block; width: 100%; }
+    .compare tr { padding: 12px 10px; border-bottom: 1px solid var(--line); }
+    .compare td { border: 0; padding: 2px 0; }
+    .compare td:nth-child(2) { color: var(--muted); font-size: 14px; }
+  }
+
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  details:first-of-type { border-top: 1px solid var(--line); margin-top: 20px; }
+  summary { cursor: pointer; font: 600 18px var(--font-body); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--water); font-family: var(--font-num); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); }
+
+  .cta { margin: 64px 0 0; padding: 32px 24px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(10,14,19,.9), rgba(10,14,19,.6)); text-align: center; }
+  .cta h2 { font-size: clamp(28px, 5vw, 40px); }
+  .cta p { margin: 14px auto 0; color: var(--muted); max-width: 32em; }
+  .cta .btn { margin-top: 24px; }
+  .cta .note { margin-top: 12px; font-size: 14px; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  @media (max-width: 480px) { .day { font-size: 12px; padding: 4px; border-radius: 8px; } .bar .btn-ghost span.long { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+<style>
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--ink); margin-bottom: 14px; }
+  .seg button { border: 0; background: none; color: var(--muted); font: 500 14px var(--font-body); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--text); color: var(--ink); }
+  .alt { margin-top: 18px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .alt div { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--ink); }
+  .alt b { display: block; font: 500 20px var(--font-num); color: var(--text); }
+  .alt span { font-size: 13px; color: var(--muted); }
+  .share { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .share button { border: 1px solid var(--line); background: rgba(10,14,19,.6); color: var(--text); font: 500 14px var(--font-body); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .share small { color: var(--muted); font-size: 13px; }
+  .examples { margin-top: 18px; }
+  .examples td:nth-child(2), .examples td:nth-child(3) { font-family: var(--font-num); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="./"><i aria-hidden="true"></i>PurchaseGuard</a>
+    <a class="btn btn-ghost" href="#get"><span class="long">Get it on every checkout</span><span>&nbsp;→</span></a>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Free calculator</span>
+    <h1>How many hours of work <em>is that?</em></h1>
+    <p class="lead">Put in what you earn and what something costs. See the price the way your future self will feel it: <b>in hours of your life.</b></p>
+  </header>
+
+  <div class="calc" id="calc">
+    <div class="seg" role="group" aria-label="Pay type">
+      <button type="button" id="modeHourly" aria-pressed="true">Hourly pay</button>
+      <button type="button" id="modeSalary" aria-pressed="false">Yearly salary</button>
+    </div>
+    <div class="fields">
+      <div><label for="wage" id="wageLabel">You earn per hour</label><div class="money"><span>$</span><input id="wage" type="number" inputmode="decimal" min="1" step="0.5" value="15"></div></div>
+      <div><label for="price">The thing costs</label><div class="money"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="1" value="84"></div></div>
+    </div>
+    <div class="result" aria-live="polite"><span id="hoursOut">5.6 hours</span><small id="hoursNote">of work.</small></div>
+    <div class="alt">
+      <div><b id="weekly">–</b><span>if you bought it every week, per year</span></div>
+      <div><b id="monthly">–</b><span>if it's a monthly subscription, per year</span></div>
+      <div><b id="invest">–</b><span>the price saved each month for 5 years at 5%</span></div>
+    </div>
+    <div class="share">
+      <button type="button" id="copyLink">Copy a link to this result</button>
+      <small id="copyNote" aria-live="polite"></small>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>How the math works</h2>
+    <p>Hours of work = price ÷ what you earn per hour. If you know your take-home pay, use that; it's the money you actually have to spend. For a yearly salary, the calculator divides by 2,080 hours (40 hours a week for 52 weeks).</p>
+    <table class="compare examples">
+      <thead><tr><th>Purchase</th><th>Price</th><th>At $15/hour</th></tr></thead>
+      <tbody>
+        <tr><td>Daily coffee, for a year</td><td>$1,460</td><td>97 hours</td></tr>
+        <tr><td>Wireless earbuds</td><td>$249</td><td>16.6 hours</td></tr>
+        <tr><td>An "only 2 left" sweater</td><td>$64</td><td>4.3 hours</td></tr>
+        <tr><td>Streaming service, for a year</td><td>$216</td><td>14.4 hours</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="why">
+    <h2>Why hours work better than dollars</h2>
+    <p>Online checkout is designed to make prices feel small: saved cards, one-click buttons, "only $4 a week" payment plans. Converting a price to hours turns an abstract number into something you've actually lived through, like a full Saturday shift.</p>
+    <p>It's especially useful if you impulse-buy. Seeing the cost in hours adds a second of friction at the exact moment you'd otherwise click without thinking.</p>
+    <p class="muted">Planning a no-spend month? The <a href="no-buy-2027">No-Buy 2027 guide</a> has a rules template and a 31-day tracker.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Should I use my pay before or after taxes?</summary><p>After taxes, if you know it. That's the money you can actually spend, so it gives the most honest answer. If you only know your pre-tax pay, the result will be a bit lower than the real number.</p></details>
+    <details><summary>How do I turn a salary into an hourly rate?</summary><p>Divide your yearly salary by 2,080, which is 40 hours a week for 52 weeks. A $50,000 salary is about $24 an hour.</p></details>
+    <details><summary>Can I see this automatically when I shop?</summary><p>Yes. PurchaseGuard is a Chrome extension that shows the hours of work on any checkout page, before you click "Place order."</p></details>
+  </section>
+
+  <div class="cta" id="get">
+    <h2>See the hours on every checkout</h2>
+    <p>PurchaseGuard does this math for you on any store's checkout page, then asks if you still want it.</p>
+    <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/purchaseguard-pause-befor/hbokjajfgpclaidaplncknjdekifjhai" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+      Add to Chrome, free
+    </a>
+    <p class="note">7 days free. Then $9.99, one time. No subscription, no account.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PurchaseGuard</span>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="no-buy-2027">No-Buy 2027 guide</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const wage = $('wage'), price = $('price');
+  let salary = false;
+  const fmtH = h => {
+    if (h < 1) { const m = Math.round(h * 60); return m + ' minute' + (m === 1 ? '' : 's'); }
+    return (h < 10 ? h.toFixed(1) : Math.round(h).toLocaleString()) + ' hours';
+  };
+  const money = n => '$' + Math.round(n).toLocaleString();
+  const perHour = () => { const v = parseFloat(wage.value); return salary ? v / 2080 : v; };
+  const calc = () => {
+    const w = perHour(), p = parseFloat(price.value);
+    if (!(w > 0) || !(p >= 0)) { $('hoursOut').textContent = '–'; $('hoursNote').textContent = 'Enter your pay and a price.'; ['weekly','monthly','invest'].forEach(k => $(k).textContent = '–'); return; }
+    const h = p / w;
+    $('hoursOut').textContent = fmtH(h);
+    $('hoursNote').textContent = h < 1 ? 'of work.' : h < 4 ? 'of work. Half a shift.' : h < 8 ? "of work. That's most of a work day." : h < 40 ? 'of work. That’s ' + (h / 8).toFixed(1) + ' full work days.' : 'of work. That’s ' + (h / 40).toFixed(1) + ' full work weeks.';
+    $('weekly').textContent = fmtH(p * 52 / w);
+    $('monthly').textContent = fmtH(p * 12 / w);
+    const r = 0.05 / 12, n = 60;
+    $('invest').textContent = money(p * ((Math.pow(1 + r, n) - 1) / r));
+  };
+  const setMode = s => {
+    salary = s;
+    $('modeHourly').setAttribute('aria-pressed', String(!s));
+    $('modeSalary').setAttribute('aria-pressed', String(s));
+    $('wageLabel').textContent = s ? 'You earn per year' : 'You earn per hour';
+    wage.step = s ? '1000' : '0.5';
+    calc();
+  };
+  $('modeHourly').addEventListener('click', () => { if (salary) { wage.value = Math.round(parseFloat(wage.value) / 2080 * 2) / 2 || 15; setMode(false); } });
+  $('modeSalary').addEventListener('click', () => { if (!salary) { wage.value = Math.round(parseFloat(wage.value) * 2080 / 1000) * 1000 || 31000; setMode(true); } });
+  wage.addEventListener('input', calc); price.addEventListener('input', calc);
+
+  // Prefill from a shared link: ?w=15&p=84 or ?s=50000&p=84
+  const q = new URLSearchParams(location.search);
+  if (q.get('p')) price.value = q.get('p');
+  if (q.get('s')) { wage.value = q.get('s'); setMode(true); }
+  else { if (q.get('w')) wage.value = q.get('w'); calc(); }
+
+  $('copyLink').addEventListener('click', async () => {
+    const u = new URL(location.href.split('?')[0]);
+    u.searchParams.set(salary ? 's' : 'w', wage.value); u.searchParams.set('p', price.value);
+    try { await navigator.clipboard.writeText(u.toString()); $('copyNote').textContent = 'Link copied.'; }
+    catch (e) { $('copyNote').textContent = u.toString(); }
+  });
+})();
+</script>
+</body>
+</html>

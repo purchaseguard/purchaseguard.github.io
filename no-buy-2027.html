@@ -149,6 +149,20 @@
   footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   footer a { color: var(--muted); }
   @media (max-width: 480px) { .day { font-size: 12px; padding: 4px; border-radius: 8px; } .bar .btn-ghost span.long { display: none; } }
+  @media print {
+    @page { margin: 14mm; }
+    html, body { background: #fff !important; color: #000 !important; }
+    body::after, .bar, footer, .cta, header.hero, section:not(#tracker), #tracker > p, .track-meta { display: none !important; }
+    #tracker { padding: 0; }
+    #tracker h2 { color: #000; font-size: 30px; }
+    #tracker h2::after { content: " · January 2027"; }
+    #tracker .step { color: #000; }
+    #tracker::after { content: "My rule: I won't buy ____________ unless ____________.   purchaseguard.github.io/no-buy-2027"; display: block; margin-top: 18px; font: 13px var(--font-body); color: #333; white-space: pre-wrap; }
+    .tracker { gap: 4px; }
+    .day { background: #fff !important; border: 1px solid #555 !important; color: #000 !important; }
+    .day::after { display: none !important; }
+    .dow { color: #000; }
+  }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -217,7 +231,7 @@
       </div>
       <div class="result" aria-live="polite"><span id="hoursOut">5.6 hours</span><small id="hoursNote">of your life. That's most of a work day.</small></div>
     </div>
-    <p class="muted">PurchaseGuard does this math automatically on every checkout page, so you see the hours before you see the "Place order" button.</p>
+    <p class="muted">Want salary mode and a shareable result? Try the full <a href="hours-of-work">hours-of-work calculator</a>. PurchaseGuard does this math automatically on every checkout page, so you see the hours before you see the "Place order" button.</p>
   </section>
 
   <section id="triggers">
@@ -255,6 +269,7 @@
     <div class="track-meta">
       <span><b id="doneCount">0</b> of 31 days</span>
       <span>Longest streak: <b id="streak">0</b></span>
+      <button class="linkbtn" id="printTrack" type="button">Print a paper copy</button>
       <button class="linkbtn" id="resetTrack" type="button">Clear tracker</button>
     </div>
     <p class="muted">Slipped? Don't restart and don't quit. Leave that day blank, write down what triggered it, and tap tomorrow.</p>
@@ -315,7 +330,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 PurchaseGuard</span>
-    <nav aria-label="Footer"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="#get">Download</a></nav>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="hours-of-work">Hours calculator</a><a href="privacy.html">Privacy</a><a href="#get">Download</a></nav>
   </div>
 </footer>
 
@@ -361,6 +376,7 @@
     for (let d = 1; d <= 31; d++) { run = done.includes(d) ? run + 1 : 0; best = Math.max(best, run); }
     document.getElementById('streak').textContent = best;
   };
+  document.getElementById('printTrack').addEventListener('click', () => window.print());
   document.getElementById('resetTrack').addEventListener('click', () => {
     if (!confirm('Clear all 31 days?')) return;
     done = []; save(); btns.forEach(b => b.setAttribute('aria-pressed', 'false')); stats();
