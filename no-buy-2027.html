@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No-Buy 2027: rules, a free tracker, and how to make it stick | PurchaseGuard</title>
+<meta name="description" content="Plan a No-Buy January or a full No-Buy 2027: pick your rules, see prices in hours of work, remove shopping triggers, and track all 31 days. Free guide and tracker.">
+<link rel="canonical" href="https://purchaseguard.github.io/no-buy-2027">
+<meta property="og:title" content="No-Buy 2027: the plan that actually sticks">
+<meta property="og:description" content="Rules template, hours-of-work calculator, and a free 31-day tracker for No-Buy January 2027.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://purchaseguard.github.io/no-buy-2027">
+<meta property="og:image" content="https://purchaseguard.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://purchaseguard.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2z%27 fill=%27%239fc8ee%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is a no-buy?", "acceptedAnswer": {"@type": "Answer", "text": "A no-buy is a set period, often January or a whole year, where you stop buying things you don't need. You still pay for essentials like groceries, bills, medicine and replacements for things that break."}},
+    {"@type": "Question", "name": "What day does No-Buy January 2027 start?", "acceptedAnswer": {"@type": "Answer", "text": "January 1, 2027 is a Friday. Many people use that weekend to set up their rules and start fresh on Monday, January 4."}},
+    {"@type": "Question", "name": "What if I slip and buy something?", "acceptedAnswer": {"@type": "Answer", "text": "Don't restart and don't quit. Write down what triggered it, remove that trigger if you can, and keep going. One purchase doesn't cancel the money you saved on every other day."}},
+    {"@type": "Question", "name": "Can I buy gifts during a no-buy?", "acceptedAnswer": {"@type": "Answer", "text": "You decide in your rules. Most people allow planned gifts with a set budget and buy them from a list, not on impulse."}}
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #030507; --ink-2: #0a0e13; --line: #1a222c; --text: #e8eef5; --muted: #8a96a5;
+    --water: #9fc8ee; --water-dim: #3d5f80; --ember: #e8a26a;
+    --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-num: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::after { content: ""; position: fixed; inset: auto 0 0; height: 60vh; z-index: -1; pointer-events: none;
+    background: radial-gradient(70% 90% at 50% 100%, rgba(61,95,128,.22), rgba(3,5,7,0) 70%); }
+  .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; margin: 0; }
+  a { color: var(--water); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; border-radius: 6px; }
+
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 700 18px var(--font-display); color: var(--text); text-decoration: none; }
+  .logo i { width: 26px; height: 26px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: linear-gradient(160deg, #cfe5fa, var(--water-dim)); display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .logo i::before, .logo i::after { content: ""; width: 3.5px; height: 10px; border-radius: 1.5px; background: var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 16px var(--font-body); border-radius: 999px; padding: 14px 24px; transition: transform .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--text); color: var(--ink); }
+  .btn-primary:hover { box-shadow: 0 0 40px 2px rgba(159,200,238,.25); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); padding: 9px 18px; font-size: 15px; background: rgba(10,14,19,.6); }
+
+  header.hero { padding: 48px 0 24px; }
+  .eyebrow { font: 500 13px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ember); }
+  .hero h1 { margin-top: 14px; font-size: clamp(42px, 8vw, 76px); }
+  .hero h1 em { font-style: normal; background: linear-gradient(180deg, #fff 10%, var(--water) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin-top: 22px; font-size: clamp(18px, 2.3vw, 20px); color: var(--muted); max-width: 36em; }
+  .lead b { color: var(--text); font-weight: 500; }
+
+  .toc { margin: 32px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(10,14,19,.7); }
+  .toc ol { margin: 8px 0 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--water); }
+
+  section { padding: 56px 0 8px; scroll-margin-top: 12px; }
+  section h2 { font-size: clamp(30px, 5vw, 44px); }
+  .step { font: 500 13px var(--font-num); color: var(--water); letter-spacing: .06em; display: block; margin-bottom: 10px; }
+  section p { margin: 16px 0 0; }
+  section ul { margin: 14px 0 0; padding-left: 22px; }
+  section li { margin: 8px 0; }
+  .muted { color: var(--muted); }
+
+  .types { margin-top: 22px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: rgba(10,14,19,.75); }
+  .card h3 { font-size: 20px; }
+  .card p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+  .template { margin-top: 20px; padding: 18px 20px; border-left: 3px solid var(--water); background: rgba(10,14,19,.75); border-radius: 0 14px 14px 0; font-size: 19px; }
+  .template code { font: 500 0.95em var(--font-num); color: var(--water); }
+
+  /* calculator */
+  .calc { margin-top: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(10,14,19,.8); }
+  .calc .fields { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .calc label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .money { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--ink); padding: 0 12px; }
+  .money span { color: var(--muted); font: 500 16px var(--font-num); }
+  .money input { width: 100%; border: 0; background: transparent; color: var(--text); font: 500 20px var(--font-num); padding: 12px 8px; outline: none; min-width: 0; }
+  .money:focus-within { border-color: var(--water-dim); }
+  .result { margin-top: 20px; font: 500 clamp(30px, 7vw, 52px)/1.1 var(--font-num); letter-spacing: -0.02em; }
+  .result small { display: block; margin-top: 8px; font: 400 15px var(--font-body); color: var(--muted); letter-spacing: 0; }
+
+  /* tracker */
+  .tracker { margin-top: 22px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .dow { text-align: center; font: 500 12px var(--font-num); color: var(--muted); padding-bottom: 4px; }
+  .day { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; background: rgba(10,14,19,.75); color: var(--text); font: 500 14px var(--font-num); cursor: pointer; display: flex; align-items: flex-start; justify-content: flex-start; padding: 6px; position: relative; transition: background .15s, border-color .15s; }
+  .day:hover { border-color: var(--water-dim); }
+  .day[aria-pressed="true"] { background: linear-gradient(160deg, rgba(159,200,238,.28), rgba(61,95,128,.35)); border-color: var(--water); }
+  .day[aria-pressed="true"]::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 10px; height: 13px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: var(--water); }
+  .day.blank { visibility: hidden; }
+  .track-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; color: var(--muted); font-size: 15px; }
+  .track-meta b { color: var(--text); font: 500 17px var(--font-num); }
+  .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+
+  .callout { margin-top: 22px; padding: 22px; border-radius: 18px; border: 1px solid rgba(232,162,106,.35); background: rgba(232,162,106,.06); }
+  .callout .big { font: 700 clamp(30px, 6vw, 46px)/1 var(--font-display); color: var(--ember); }
+  .callout p { color: var(--text); }
+  .callout .src { font-size: 13px; color: var(--muted); }
+
+  .compare { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 15px; }
+  .compare th, .compare td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare th { color: var(--muted); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  .compare tr.us td { color: var(--text); background: rgba(159,200,238,.06); }
+  .compare td:last-child { font-family: var(--font-num); }
+  .compare td:first-child { font-weight: 500; }
+  @media (max-width: 560px) {
+    .compare thead { display: none; }
+    .compare, .compare tbody, .compare tr, .compare td { display: block; width: 100%; }
+    .compare tr { padding: 12px 10px; border-bottom: 1px solid var(--line); }
+    .compare td { border: 0; padding: 2px 0; }
+    .compare td:nth-child(2) { color: var(--muted); font-size: 14px; }
+  }
+
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  details:first-of-type { border-top: 1px solid var(--line); margin-top: 20px; }
+  summary { cursor: pointer; font: 600 18px var(--font-body); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--water); font-family: var(--font-num); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); }
+
+  .cta { margin: 64px 0 0; padding: 32px 24px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(10,14,19,.9), rgba(10,14,19,.6)); text-align: center; }
+  .cta h2 { font-size: clamp(28px, 5vw, 40px); }
+  .cta p { margin: 14px auto 0; color: var(--muted); max-width: 32em; }
+  .cta .btn { margin-top: 24px; }
+  .cta .note { margin-top: 12px; font-size: 14px; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  @media (max-width: 480px) { .day { font-size: 12px; padding: 4px; border-radius: 8px; } .bar .btn-ghost span.long { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="./"><i aria-hidden="true"></i>PurchaseGuard</a>
+    <a class="btn btn-ghost" href="#get"><span class="long">Get the checkout guard</span><span>&nbsp;→</span></a>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Free guide · Updated December 2026</span>
+    <h1>No-Buy 2027: the plan that <em>actually sticks</em></h1>
+    <p class="lead">Most no-buys don't fail because people lack willpower. They fail at <b>11pm, one click from checkout</b>. This guide helps you set rules you'll keep, see what things really cost, and get through all 31 days of January.</p>
+    <nav class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#type">Pick your type</a></li>
+        <li><a href="#rules">Write your rules</a></li>
+        <li><a href="#hours">See prices in hours</a></li>
+        <li><a href="#triggers">Remove your triggers</a></li>
+        <li><a href="#checkout">Guard the checkout</a></li>
+        <li><a href="#tracker">Track all 31 days</a></li>
+        <li><a href="#adhd">If you have ADHD</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <section id="type">
+    <span class="step">STEP 1</span>
+    <h2>Pick the kind of no-buy you'll finish</h2>
+    <p>Choose one you can keep for the whole month, not the strictest one. You can always tighten it in February.</p>
+    <div class="types">
+      <div class="card"><h3>No-buy</h3><p>Nothing new except essentials: groceries, bills, medicine, and replacing things that break.</p></div>
+      <div class="card"><h3>Low-buy</h3><p>A short list of allowed categories, each with a budget. "Clothes: $40 for the month."</p></div>
+      <div class="card"><h3>Category no-buy</h3><p>Ban the one category that gets you most, like clothes, makeup, games or Amazon, and live normally otherwise.</p></div>
+    </div>
+    <p class="muted"><b style="color:var(--text);font-weight:500">Timing:</b> January 1, 2027 is a Friday. Use that weekend to set up (steps 2–5), then start clean on <b style="color:var(--text);font-weight:500">Monday, January 4</b>. If you'd rather start on the 1st, that's fine too.</p>
+  </section>
+
+  <section id="rules">
+    <span class="step">STEP 2</span>
+    <h2>Write rules with exceptions built in</h2>
+    <p>Vague rules ("spend less") break on day 3. Clear rules with exceptions hold up. Use this template for each one:</p>
+    <div class="template">I won't buy <code>[category]</code> unless <code>[exception]</code>.</div>
+    <ul>
+      <li>I won't buy clothes unless something I own wears out and can't be fixed.</li>
+      <li>I won't buy takeout unless it's a planned night out with friends.</li>
+      <li>I won't buy anything over $25 without waiting 24 hours first.</li>
+      <li>I won't buy anything after 10pm. Ever.</li>
+    </ul>
+    <p>Then make an <b>allowed list</b>: groceries, bills, gas, medicine, gifts already planned (with a budget). Write both lists somewhere you'll see them, like your phone lock screen or a sticky note on your laptop.</p>
+  </section>
+
+  <section id="hours">
+    <span class="step">STEP 3</span>
+    <h2>See every price in hours of work</h2>
+    <p>"$84" is easy to click past. "5.6 hours of my Saturday" isn't. Put in what you earn per hour (after taxes, if you know it) and a price you're tempted by.</p>
+    <div class="calc" id="calc">
+      <div class="fields">
+        <div><label for="wage">You earn per hour</label><div class="money"><span>$</span><input id="wage" type="number" inputmode="decimal" min="1" step="0.5" value="15"></div></div>
+        <div><label for="price">The thing costs</label><div class="money"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="1" value="84"></div></div>
+      </div>
+      <div class="result" aria-live="polite"><span id="hoursOut">5.6 hours</span><small id="hoursNote">of your life. That's most of a work day.</small></div>
+    </div>
+    <p class="muted">PurchaseGuard does this math automatically on every checkout page, so you see the hours before you see the "Place order" button.</p>
+  </section>
+
+  <section id="triggers">
+    <span class="step">STEP 4</span>
+    <h2>Remove your triggers before day one</h2>
+    <p>Every one of these takes under five minutes and removes a reason to shop:</p>
+    <ul>
+      <li><b>Unsubscribe from sale emails.</b> Search your inbox for "unsubscribe" and clear out every store.</li>
+      <li><b>Turn off shopping app notifications</b>, or delete the apps for the month.</li>
+      <li><b>Remove saved cards</b> from Amazon, Shein, Target and your browser. Typing your card number is built-in friction.</li>
+      <li><b>Turn off one-click buying</b> and log out of the stores you use most.</li>
+      <li><b>Mute or unfollow</b> haul and "Amazon finds" accounts until February.</li>
+    </ul>
+  </section>
+
+  <section id="checkout">
+    <span class="step">STEP 5</span>
+    <h2>Put a guard at checkout</h2>
+    <p>Rules live in your head. Checkout pages are built to be fast. The fix is to put the pause where the spending actually happens.</p>
+    <p><a href="./">PurchaseGuard</a> is a Chrome extension that steps in on any checkout page or "Buy now" button and asks one question: <b>do you really want this?</b></p>
+    <ul>
+      <li><b>Hours of work:</b> it shows the total as hours of your time.</li>
+      <li><b>Skip it:</b> it counts the money you didn't spend, so you can watch your January savings grow.</li>
+      <li><b>Wait 24 hours:</b> it puts the item on a wait list and reminds you tomorrow. Most things don't survive the night.</li>
+      <li><b>Buy anyway:</b> after a few seconds. It's your money, and it never blocks you for good.</li>
+    </ul>
+    <p class="muted">It works on any store, needs no account, and everything stays in your browser.</p>
+  </section>
+
+  <section id="tracker">
+    <span class="step">STEP 6</span>
+    <h2>Track all 31 days</h2>
+    <p>Tap each day you stuck to your rules. It saves on this device, so bookmark this page and come back each night.</p>
+    <div class="tracker" id="cal" role="group" aria-label="January 2027 tracker"></div>
+    <div class="track-meta">
+      <span><b id="doneCount">0</b> of 31 days</span>
+      <span>Longest streak: <b id="streak">0</b></span>
+      <button class="linkbtn" id="resetTrack" type="button">Clear tracker</button>
+    </div>
+    <p class="muted">Slipped? Don't restart and don't quit. Leave that day blank, write down what triggered it, and tap tomorrow.</p>
+  </section>
+
+  <section id="adhd">
+    <span class="step">IF YOU HAVE ADHD</span>
+    <h2>Willpower isn't the plan. Friction is.</h2>
+    <div class="callout">
+      <div class="big">4×</div>
+      <p>In a UK survey, people with ADHD were about four times as likely to say they often impulse-spend (48%) as people without it (12%).</p>
+      <p class="src">Monzo/YouGov survey, as reported by <a href="https://www.yahoo.com/now/shopping-nightmare-adhd-affects-people-090011424.html" target="_blank" rel="noopener">Yahoo News</a>.</p>
+    </div>
+    <p>Research on adults with ADHD links impulse buying to how hard it is to wait for a reward (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11636743/" target="_blank" rel="noopener">Einarsson et al., 2024</a>). That's why the usual advice, "just wait 24 hours," is so hard to follow: remembering to wait is the hard part.</p>
+    <p>So don't rely on remembering. Make the wait automatic:</p>
+    <ul>
+      <li>Put the pause on the checkout page itself, so you don't have to remember it.</li>
+      <li>Use a wait list instead of a "no." A "not now" is much easier to accept than a "never."</li>
+      <li>Make the savings visible. A running "saved so far" total gives you a small win every time you skip.</li>
+      <li>Set a no-checkout time, like after 10pm, when impulse control is lowest.</li>
+    </ul>
+    <p class="muted">This guide is about spending habits, not medical advice. PurchaseGuard isn't a treatment for ADHD; it's a pause button for online shopping.</p>
+  </section>
+
+  <section id="compare">
+    <h2>What a pause button costs</h2>
+    <p>Most impulse-buy apps charge every month. That's a little ironic for a no-buy.</p>
+    <table class="compare">
+      <thead><tr><th>Tool</th><th>Where it works</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr class="us"><td>PurchaseGuard</td><td>Any store's checkout, in Chrome, Edge or Brave</td><td>$9.99 once</td></tr>
+        <tr><td>Typical impulse-buy app</td><td>Mostly phone apps</td><td>$5–$10 / month</td></tr>
+        <tr><td>A sticky note</td><td>Your laptop</td><td>Free (and honestly, do this too)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>What is a no-buy?</summary><p>A no-buy is a set period, often January or a whole year, where you stop buying things you don't need. You still pay for essentials like groceries, bills, medicine and replacements for things that break.</p></details>
+    <details><summary>What day does No-Buy January 2027 start?</summary><p>January 1, 2027 is a Friday. Many people use that weekend to set up their rules and start fresh on Monday, January 4.</p></details>
+    <details><summary>What if I slip and buy something?</summary><p>Don't restart and don't quit. Write down what triggered it, remove that trigger if you can, and keep going. One purchase doesn't cancel the money you saved on every other day.</p></details>
+    <details><summary>Can I buy gifts during a no-buy?</summary><p>You decide in your rules. Most people allow planned gifts with a set budget and buy them from a list, not on impulse.</p></details>
+    <details><summary>Should I do a whole No-Buy 2027?</summary><p>Try January first. If it goes well, extend it one month at a time or switch to a low-buy for the rest of the year. A year you finish beats a year you quit in February.</p></details>
+  </section>
+
+  <div class="cta" id="get">
+    <h2>Start your free week before January 1</h2>
+    <p>Install PurchaseGuard now and it'll already be guarding your checkout when your no-buy starts.</p>
+    <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/purchaseguard-pause-befor/hbokjajfgpclaidaplncknjdekifjhai" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+      Add to Chrome, free
+    </a>
+    <p class="note">7 days free. Then $9.99, one time. No subscription, no account.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PurchaseGuard</span>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="#get">Download</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Hours-of-work calculator
+  const wage = document.getElementById('wage'), price = document.getElementById('price');
+  const out = document.getElementById('hoursOut'), note = document.getElementById('hoursNote');
+  const calc = () => {
+    const w = parseFloat(wage.value), p = parseFloat(price.value);
+    if (!(w > 0) || !(p >= 0)) { out.textContent = '–'; note.textContent = 'Enter your hourly pay and a price.'; return; }
+    const h = p / w;
+    if (h < 1) { const m = Math.round(h * 60); out.textContent = m + ' minute' + (m === 1 ? '' : 's'); note.textContent = 'of your work time.'; return; }
+    out.textContent = (h < 10 ? h.toFixed(1) : Math.round(h)) + ' hours';
+    note.textContent = h < 4 ? 'of your life. Half a shift.' : h < 8 ? "of your life. That's most of a work day." : h < 40 ? 'of your life. That’s ' + (h / 8).toFixed(1) + ' full work days.' : 'of your life. That’s ' + (h / 40).toFixed(1) + ' work weeks.';
+  };
+  wage.addEventListener('input', calc); price.addEventListener('input', calc); calc();
+
+  // 31-day tracker (January 2027 starts on a Friday)
+  const KEY = 'pg-nobuy-2027';
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { done = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+  const grid = document.getElementById('cal');
+  ['S','M','T','W','T','F','S'].forEach(d => { const el = document.createElement('div'); el.className = 'dow'; el.textContent = d; el.setAttribute('aria-hidden', 'true'); grid.appendChild(el); });
+  for (let i = 0; i < 5; i++) { const b = document.createElement('div'); b.className = 'day blank'; grid.appendChild(b); }
+  const btns = [];
+  for (let d = 1; d <= 31; d++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'day'; b.textContent = d;
+    b.setAttribute('aria-label', 'January ' + d);
+    b.setAttribute('aria-pressed', done.includes(d) ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      done = done.includes(d) ? done.filter(x => x !== d) : done.concat(d);
+      b.setAttribute('aria-pressed', done.includes(d) ? 'true' : 'false');
+      save(); stats();
+    });
+    grid.appendChild(b); btns.push(b);
+  }
+  const stats = () => {
+    document.getElementById('doneCount').textContent = done.length;
+    let best = 0, run = 0;
+    for (let d = 1; d <= 31; d++) { run = done.includes(d) ? run + 1 : 0; best = Math.max(best, run); }
+    document.getElementById('streak').textContent = best;
+  };
+  document.getElementById('resetTrack').addEventListener('click', () => {
+    if (!confirm('Clear all 31 days?')) return;
+    done = []; save(); btns.forEach(b => b.setAttribute('aria-pressed', 'false')); stats();
+  });
+  stats();
+})();
+</script>
+</body>
+</html>
