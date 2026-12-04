@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PurchaseGuard vs Spend Slow: which checkout pause is right for you?</title>
+<meta name="description" content="PurchaseGuard and Spend Slow both pause online checkout and show the price in hours of work. Here&#x27;s an honest side-by-side of how they differ.">
+<link rel="canonical" href="https://purchaseguard.github.io/purchaseguard-vs-spend-slow">
+<meta property="og:title" content="PurchaseGuard vs Spend Slow: which checkout pause is right for you?">
+<meta property="og:description" content="PurchaseGuard and Spend Slow both pause online checkout and show the price in hours of work. Here&#x27;s an honest side-by-side of how they differ.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://purchaseguard.github.io/purchaseguard-vs-spend-slow">
+<meta property="og:image" content="https://purchaseguard.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://purchaseguard.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2C16 2 5 14 5 21a11 11 0 0 0 22 0C27 14 16 2 16 2z%27 fill=%27%239fc8ee%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Spend Slow free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its Chrome Web Store listing doesn't show a price, so check the listing. PurchaseGuard is free for 7 days, then $9.99 once, with no subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do both show the price in hours of work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both convert the total into hours of work based on the hourly pay you enter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which one is better for ADHD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PurchaseGuard was built with ADHD in mind. The pause is automatic, and \u201cwait 24 hours\u201d replaces the hard yes-or-no decision with a later one. That's often easier than talking yourself out of a buy in the moment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use both?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You could, but you'd get two pop-ups on every checkout. Pick the one that fits how you decide."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ink: #030507; --ink-2: #0a0e13; --line: #1a222c; --text: #e8eef5; --muted: #8a96a5;
+    --water: #9fc8ee; --water-dim: #3d5f80; --ember: #e8a26a;
+    --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-num: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::after { content: ""; position: fixed; inset: auto 0 0; height: 60vh; z-index: -1; pointer-events: none;
+    background: radial-gradient(70% 90% at 50% 100%, rgba(61,95,128,.22), rgba(3,5,7,0) 70%); }
+  .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; margin: 0; }
+  a { color: var(--water); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; border-radius: 6px; }
+
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 700 18px var(--font-display); color: var(--text); text-decoration: none; }
+  .logo i { width: 26px; height: 26px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: linear-gradient(160deg, #cfe5fa, var(--water-dim)); display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .logo i::before, .logo i::after { content: ""; width: 3.5px; height: 10px; border-radius: 1.5px; background: var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 16px var(--font-body); border-radius: 999px; padding: 14px 24px; transition: transform .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--text); color: var(--ink); }
+  .btn-primary:hover { box-shadow: 0 0 40px 2px rgba(159,200,238,.25); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); padding: 9px 18px; font-size: 15px; background: rgba(10,14,19,.6); }
+
+  header.hero { padding: 48px 0 24px; }
+  .eyebrow { font: 500 13px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ember); }
+  .hero h1 { margin-top: 14px; font-size: clamp(42px, 8vw, 76px); }
+  .hero h1 em { font-style: normal; background: linear-gradient(180deg, #fff 10%, var(--water) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin-top: 22px; font-size: clamp(18px, 2.3vw, 20px); color: var(--muted); max-width: 36em; }
+  .lead b { color: var(--text); font-weight: 500; }
+
+  .toc { margin: 32px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(10,14,19,.7); }
+  .toc ol { margin: 8px 0 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--water); }
+
+  section { padding: 56px 0 8px; scroll-margin-top: 12px; }
+  section h2 { font-size: clamp(30px, 5vw, 44px); }
+  .step { font: 500 13px var(--font-num); color: var(--water); letter-spacing: .06em; display: block; margin-bottom: 10px; }
+  section p { margin: 16px 0 0; }
+  section ul { margin: 14px 0 0; padding-left: 22px; }
+  section li { margin: 8px 0; }
+  .muted { color: var(--muted); }
+
+  .types { margin-top: 22px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: rgba(10,14,19,.75); }
+  .card h3 { font-size: 20px; }
+  .card p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+  .template { margin-top: 20px; padding: 18px 20px; border-left: 3px solid var(--water); background: rgba(10,14,19,.75); border-radius: 0 14px 14px 0; font-size: 19px; }
+  .template code { font: 500 0.95em var(--font-num); color: var(--water); }
+
+  /* calculator */
+  .calc { margin-top: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(10,14,19,.8); }
+  .calc .fields { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .calc label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .money { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--ink); padding: 0 12px; }
+  .money span { color: var(--muted); font: 500 16px var(--font-num); }
+  .money input { width: 100%; border: 0; background: transparent; color: var(--text); font: 500 20px var(--font-num); padding: 12px 8px; outline: none; min-width: 0; }
+  .money:focus-within { border-color: var(--water-dim); }
+  .result { margin-top: 20px; font: 500 clamp(30px, 7vw, 52px)/1.1 var(--font-num); letter-spacing: -0.02em; }
+  .result small { display: block; margin-top: 8px; font: 400 15px var(--font-body); color: var(--muted); letter-spacing: 0; }
+
+  /* tracker */
+  .tracker { margin-top: 22px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .dow { text-align: center; font: 500 12px var(--font-num); color: var(--muted); padding-bottom: 4px; }
+  .day { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; background: rgba(10,14,19,.75); color: var(--text); font: 500 14px var(--font-num); cursor: pointer; display: flex; align-items: flex-start; justify-content: flex-start; padding: 6px; position: relative; transition: background .15s, border-color .15s; }
+  .day:hover { border-color: var(--water-dim); }
+  .day[aria-pressed="true"] { background: linear-gradient(160deg, rgba(159,200,238,.28), rgba(61,95,128,.35)); border-color: var(--water); }
+  .day[aria-pressed="true"]::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 10px; height: 13px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: var(--water); }
+  .day.blank { visibility: hidden; }
+  .track-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; color: var(--muted); font-size: 15px; }
+  .track-meta b { color: var(--text); font: 500 17px var(--font-num); }
+  .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+
+  .callout { margin-top: 22px; padding: 22px; border-radius: 18px; border: 1px solid rgba(232,162,106,.35); background: rgba(232,162,106,.06); }
+  .callout .big { font: 700 clamp(30px, 6vw, 46px)/1 var(--font-display); color: var(--ember); }
+  .callout p { color: var(--text); }
+  .callout .src { font-size: 13px; color: var(--muted); }
+
+  .compare { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 15px; }
+  .compare th, .compare td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare th { color: var(--muted); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  .compare tr.us td { color: var(--text); background: rgba(159,200,238,.06); }
+  .compare td:last-child { font-family: var(--font-num); }
+  .compare td:first-child { font-weight: 500; }
+  @media (max-width: 560px) {
+    .compare thead { display: none; }
+    .compare, .compare tbody, .compare tr, .compare td { display: block; width: 100%; }
+    .compare tr { padding: 12px 10px; border-bottom: 1px solid var(--line); }
+    .compare td { border: 0; padding: 2px 0; }
+    .compare td:nth-child(2) { color: var(--muted); font-size: 14px; }
+  }
+
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  details:first-of-type { border-top: 1px solid var(--line); margin-top: 20px; }
+  summary { cursor: pointer; font: 600 18px var(--font-body); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--water); font-family: var(--font-num); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); }
+
+  .cta { margin: 64px 0 0; padding: 32px 24px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(10,14,19,.9), rgba(10,14,19,.6)); text-align: center; }
+  .cta h2 { font-size: clamp(28px, 5vw, 40px); }
+  .cta p { margin: 14px auto 0; color: var(--muted); max-width: 32em; }
+  .cta .btn { margin-top: 24px; }
+  .cta .note { margin-top: 12px; font-size: 14px; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  @media (max-width: 480px) { .day { font-size: 12px; padding: 4px; border-radius: 8px; } .bar .btn-ghost span.long { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+<style>
+  .verdict { margin-top: 22px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .verdict .card ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .compare td:last-child { font-family: var(--font-body); }
+  .compare .ck { color: var(--water); }
+  .hero h1 { font-size: clamp(34px, 8.5vw, 68px); overflow-wrap: anywhere; }
+  @media (max-width: 560px) {
+    .compare td[data-label]::before { content: attr(data-label) ": "; color: var(--water); font-weight: 600; }
+    .compare td:nth-child(2), .compare td:nth-child(3) { color: var(--text); font-size: 15px; }
+  }
+  .checked { margin-top: 14px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="./"><i aria-hidden="true"></i>PurchaseGuard</a>
+    <a class="btn btn-ghost" href="#get"><span class="long">Try PurchaseGuard free</span><span>&nbsp;→</span></a>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Comparison</span>
+    <h1>PurchaseGuard vs <em>Spend Slow</em></h1>
+    <p class="lead"><b>PurchaseGuard and Spend Slow are both Chrome extensions that pause you at online checkout and show the price in hours of work.</b> The difference is what happens next. Spend Slow asks you three reflection questions. PurchaseGuard gives you three choices: skip it, put it on a 24-hour wait list with a reminder, or buy anyway.</p>
+  </header>
+
+  <section id="table">
+    <h2>Side by side</h2>
+    <table class="compare">
+      <thead><tr><th>Feature</th><th>PurchaseGuard</th><th>Spend Slow</th></tr></thead>
+      <tbody>
+        <tr><td>Shows up automatically at checkout</td><td data-label="PurchaseGuard"><span class="ck" aria-hidden="true">✓ </span>Yes, on any store</td><td data-label="Spend Slow"><span class="ck" aria-hidden="true">✓ </span>Yes, on “many popular” stores</td></tr>
+        <tr><td>Price in hours of work</td><td data-label="PurchaseGuard"><span class="ck" aria-hidden="true">✓ </span>Yes</td><td data-label="Spend Slow"><span class="ck" aria-hidden="true">✓ </span>Yes</td></tr>
+        <tr><td>How the pause works</td><td data-label="PurchaseGuard">Three choices: skip, wait 24 hours, or buy anyway</td><td data-label="Spend Slow">Three questions, like “Do you NEED this, or WANT this?”</td></tr>
+        <tr><td>Wait list with a next-day reminder</td><td data-label="PurchaseGuard"><span class="ck" aria-hidden="true">✓ </span>Yes</td><td data-label="Spend Slow">Not listed (it asks if you'd still want it in 7 days)</td></tr>
+        <tr><td>Savings tracker</td><td data-label="PurchaseGuard"><span class="ck" aria-hidden="true">✓ </span>Yes</td><td data-label="Spend Slow"><span class="ck" aria-hidden="true">✓ </span>Yes, plus a streak</td></tr>
+        <tr><td>Monthly budget check</td><td data-label="PurchaseGuard"><span class="ck" aria-hidden="true">✓ </span>Yes, optional</td><td data-label="Spend Slow">Not listed</td></tr>
+        <tr><td>Data stays on your device</td><td data-label="PurchaseGuard"><span class="ck" aria-hidden="true">✓ </span>Yes, no account</td><td data-label="Spend Slow"><span class="ck" aria-hidden="true">✓ </span>Yes</td></tr>
+        <tr><td>Price</td><td data-label="PurchaseGuard">7 days free, then $9.99 once</td><td data-label="Spend Slow">Not shown on the store listing</td></tr>
+      </tbody>
+    </table>
+    <p class="checked">Spend Slow details come from its Chrome Web Store listing, checked December 4, 2026. Listings change, so check the store for the latest.</p>
+  </section>
+
+  <section id="which">
+    <h2>Which one should you pick?</h2>
+    <div class="verdict">
+      <div class="card"><h3>Pick Spend Slow if…</h3><ul><li>You like answering a few questions to talk yourself out of a buy</li><li>Streaks motivate you</li></ul></div>
+      <div class="card"><h3>Pick PurchaseGuard if…</h3><ul><li>You'd rather decide later than decide right now: the 24-hour wait list and reminder do that</li><li>You want to see a purchase against a monthly budget</li><li>You have ADHD or shop on impulse late at night, and you want a pause that never relies on willpower</li></ul></div>
+    </div>
+    <p>Both work the same basic way: they show up at checkout and make you think for a second. Honestly, the best one is the one you'll leave installed. If a tool feels like punishment, you'll turn it off.</p>
+  </section>
+
+  <section id="others">
+    <h2>Other tools worth a look</h2>
+    <ul>
+      <li><b>impause</b>: a Chrome extension that shows a purchase in work hours and in what the money could grow to if you invested it.</li>
+      <li><b>Worth It?</b>: a Chrome extension that gives you a 30-second quiz at checkout.</li>
+      <li><b>Discart</b>: a Chrome extension that parks items for later so you don't buy them on the spot.</li>
+      <li><b>UnBuy and Wait Before You Buy</b>: phone apps for a cooling-off period. You open them yourself before you shop.</li>
+    </ul>
+    <p class="muted">Want to try it by hand first? The <a href="hours-of-work">hours-of-work calculator</a> is free, and the <a href="no-buy-2027">No-Buy 2027 guide</a> has a 31-day tracker.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Is Spend Slow free?</summary><p>Its Chrome Web Store listing doesn't show a price, so check the listing. PurchaseGuard is free for 7 days, then $9.99 once, with no subscription.</p></details>
+    <details><summary>Do both show the price in hours of work?</summary><p>Yes. Both convert the total into hours of work based on the hourly pay you enter.</p></details>
+    <details><summary>Which one is better for ADHD?</summary><p>PurchaseGuard was built with ADHD in mind. The pause is automatic, and “wait 24 hours” replaces the hard yes-or-no decision with a later one. That's often easier than talking yourself out of a buy in the moment.</p></details>
+    <details><summary>Can I use both?</summary><p>You could, but you'd get two pop-ups on every checkout. Pick the one that fits how you decide.</p></details>
+  </section>
+
+  <div class="cta" id="get">
+    <h2>Try the pause on your next checkout</h2>
+    <p>PurchaseGuard shows the price in hours of work on any store's checkout page, then lets you skip it, wait 24 hours, or buy anyway.</p>
+    <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/purchaseguard-pause-befor/hbokjajfgpclaidaplncknjdekifjhai" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+      Add to Chrome, free
+    </a>
+    <p class="note">7 days free. Then $9.99, one time. No subscription, no account.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PurchaseGuard</span>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="hours-of-work">Hours-of-work calculator</a><a href="no-buy-2027">No-Buy 2027 guide</a><a href="purchaseguard-vs-impause">vs impause</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+</body>
+</html>
