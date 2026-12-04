@@ -352,7 +352,10 @@
   let hasRef = !!refCode;
   try { const r = JSON.parse(localStorage.getItem('pg_ref') || 'null'); if (r && Date.now() - r.at < 14 * 864e5) hasRef = true; } catch (e) {}
   if (hasRef) {
-    document.querySelectorAll('.price-note').forEach((n) => (n.textContent = 'Your link gives you 1 month free, then $9.99 once. No subscription.'));
+    let code = refCode;
+    try { code = code || (JSON.parse(localStorage.getItem('pg_ref') || 'null') || {}).code || ''; } catch (e) {}
+    const who = code.startsWith('friend-') ? 'A friend sent you 1 month free' : 'Your link gives you 1 month free';
+    document.querySelectorAll('.price-note').forEach((n) => (n.textContent = who + ', then $9.99 once. No subscription.'));
   }
   // Seasonal line above the headline: shows through Cyber Monday (Dec 1, 2026), then hides itself.
   if (Date.now() < Date.parse('2026-12-02T08:00:00Z')) document.getElementById('deal').hidden = false;
